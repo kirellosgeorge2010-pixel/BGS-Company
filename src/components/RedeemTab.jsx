@@ -65,7 +65,7 @@ const RedeemTab = ({ addCoins, claimedCodes, setClaimedCodes, setTotalBags }) =>
   };
 
   return (
-    <div className="flex flex-col items-center w-full max-w-md mx-auto gap-16">
+    <div className="flex flex-col items-center w-full max-w-md mx-auto gap-8">
       <div className="text-center bg-white p-6 border-4 border-black text-black w-full animate-floating" style={{ animationDuration: '4s' }}>
         <h2 className="text-xl mb-4 text-mario-red font-bold">REDEEM CODE</h2>
         <p className="text-xs leading-loose">BUMP THE BLOCK<br/>TO GET COINS!</p>
