@@ -18,13 +18,13 @@ const ShopTab = ({ balance, setBalance, setAnimateBalance }) => {
   };
 
   return (
-    <div className="flex flex-col gap-12 w-full">
+    <div className="flex flex-col gap-8 w-full">
       <div className="text-center bg-white border-4 border-black p-6 text-black max-w-md mx-auto w-full">
         <h2 className="text-xl mb-2 text-mario-red font-bold">TOAD'S SHOP</h2>
         <p className="text-xs">Exchange your coins for items!</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {shopItems.map(item => {
           const isClaimed = claimedItems.includes(item.id);
           const canAfford = balance >= item.cost;
