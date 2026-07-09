@@ -1,25 +1,25 @@
 import React from 'react';
 
 const ingredients = [
-  { id: 1, name: 'Fire Flower', icon: '🌼', delay: '0s', pos: 'top-10 left-10' },
-  { id: 2, name: 'Super Mushroom', icon: '🍄', delay: '0.5s', pos: 'top-10 right-10' },
-  { id: 3, name: 'Ice Flower', icon: '🧊', delay: '1s', pos: 'bottom-10 left-10' },
-  { id: 4, name: 'Star', icon: '⭐', delay: '1.5s', pos: 'bottom-10 right-10' },
+  { id: 1, name: 'Butter', icon: '🧈', delay: '0s', pos: 'top-10 left-10' },
+  { id: 2, name: 'Garlic', icon: '🧄', delay: '0.5s', pos: 'top-10 right-10' },
+  { id: 3, name: 'Squid', icon: '🦑', delay: '1s', pos: 'bottom-10 left-10' },
+  { id: 4, name: 'Chocolate', icon: '🍫', delay: '1.5s', pos: 'bottom-10 right-10' },
 ];
 
 const ProductTab = () => {
   return (
     <div className="flex flex-col items-center">
       <div className="text-center mb-12 bg-white border-4 border-black p-4 text-black max-w-md w-full">
-        <h2 className="text-xl mb-2">POWER-UPS</h2>
-        <p className="text-xs">Find these items in blocks!</p>
+        <h2 className="text-xl mb-2">INGREDIENTS</h2>
+        <p className="text-xs">A bizarre yet powerful combination!</p>
       </div>
 
       <div className="relative w-full max-w-md h-80 flex items-center justify-center mb-8">
         {/* Central product focus */}
         <div className="pixel-box-dialog z-10 text-center animate-pulse">
           <div className="text-xl text-mario-red mb-2">KAMI CRUNCH</div>
-          <div className="text-xs">MUSHROOM KINGDOM FLAVOR</div>
+          <div className="text-xs text-gold">BUTTER GARLIC SQUID CHOCOLATE</div>
         </div>
 
         {/* Floating ingredients */}
