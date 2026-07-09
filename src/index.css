@@ -238,6 +238,29 @@ h1, h2, h3, h4, h5, h6, .pixel-font {
 .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 640px) {
   .grid-cols-2, .grid-cols-3 { grid-template-columns: 1fr; }
+  
+  /* Make tabs horizontally scrollable on small screens */
+  .tab-nav {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.5rem;
+  }
+  .tab-nav::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .tab-btn {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    padding: 0.5rem;
+  }
+
+  body {
+    font-size: 0.8rem;
+  }
 }
 
 /* Clouds */
