@@ -1,11 +1,19 @@
 import React, { useState } from 'react';
 
+const VALID_CODES = {
+  'BGS2026': 100,
+  'KAMI2026': 75,
+  'SQUID': 50,
+  'CHOCO': 50
+};
+
 const RedeemTab = ({ addCoins, claimedCodes, setClaimedCodes, setTotalBags }) => {
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [isAnimating, setIsAnimating] = useState(false);
   const [isClaimedState, setIsClaimedState] = useState(false);
   const [particles, setParticles] = useState([]);
+  const [coinsWon, setCoinsWon] = useState(0);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -13,10 +21,18 @@ const RedeemTab = ({ addCoins, claimedCodes, setClaimedCodes, setTotalBags }) =>
 
     const upperCode = code.toUpperCase();
 
+    if (!VALID_CODES[upperCode]) {
+      setError('INVALID CODE. TRY "BGS2026" OR "KAMI2026"!');
+      return;
+    }
+
     if (claimedCodes.includes(upperCode)) {
       setError('THIS CODE HAS ALREADY BEEN CLAIMED.');
       return;
     }
+
+    const rewardAmount = VALID_CODES[upperCode];
+    setCoinsWon(rewardAmount);
 
     // Start animation sequence
     setError('');
@@ -37,7 +53,7 @@ const RedeemTab = ({ addCoins, claimedCodes, setClaimedCodes, setTotalBags }) =>
     }, 400);
 
     setTimeout(() => {
-      addCoins(75);
+      addCoins(rewardAmount);
       setParticles([]); // Clean up
     }, 1100);
 
@@ -49,9 +65,9 @@ const RedeemTab = ({ addCoins, claimedCodes, setClaimedCodes, setTotalBags }) =>
   };
 
   return (
-    <div className="flex flex-col items-center max-w-md mx-auto">
-      <div className="text-center mb-8 bg-white p-4 border-4 border-black text-black">
-        <h2 className="text-xl mb-2">REDEEM CODE</h2>
+    <div className="flex flex-col items-center w-full max-w-md mx-auto gap-8">
+      <div className="text-center bg-white p-6 border-4 border-black text-black w-full animate-floating" style={{ animationDuration: '4s' }}>
+        <h2 className="text-xl mb-4 text-mario-red font-bold">REDEEM CODE</h2>
         <p className="text-xs">BUMP THE BLOCK TO GET COINS!</p>
       </div>
 
@@ -65,8 +81,8 @@ const RedeemTab = ({ addCoins, claimedCodes, setClaimedCodes, setTotalBags }) =>
 
         {/* Floating Text Animation */}
         {isAnimating && (
-          <div className="absolute animate-float text-gold text-2xl font-bold pixel-font" style={{ opacity: 0, top: '10px', zIndex: 10 }}>
-            +75 COINS
+          <div className="absolute animate-float text-gold text-3xl font-bold pixel-font" style={{ opacity: 0, top: '10px', zIndex: 10, textShadow: '2px 2px 0 #000' }}>
+            +{coinsWon} COINS
           </div>
         )}
 
