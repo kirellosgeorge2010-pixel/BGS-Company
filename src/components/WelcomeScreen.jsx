@@ -13,18 +13,14 @@ const WelcomeScreen = ({ onStart }) => {
         </div>
       </div>
 
-      <div className="mb-12 animate-floating flex gap-1 sm:gap-2 text-3xl sm:text-7xl font-bold flex-wrap justify-center">
-        <span className="mario-text-w">K</span>
-        <span className="mario-text-e">A</span>
-        <span className="mario-text-l">M</span>
-        <span className="mario-text-c">I</span>
-        <span className="mx-1 sm:mx-2 w-full sm:w-auto"></span>
-        <span className="mario-text-o">C</span>
-        <span className="mario-text-m">R</span>
-        <span className="mario-text-e2">U</span>
-        <span className="mario-text-w">N</span>
-        <span className="mario-text-e">C</span>
-        <span className="mario-text-l">H</span>
+      <div className="mb-12 animate-floating flex gap-1 sm:gap-2 text-5xl sm:text-7xl font-bold text-shadow">
+        <span className="mario-text-w">R</span>
+        <span className="mario-text-e">E</span>
+        <span className="mario-text-l">W</span>
+        <span className="mario-text-c">A</span>
+        <span className="mario-text-o">R</span>
+        <span className="mario-text-m">D</span>
+        <span className="mario-text-e2">S</span>
       </div>
       
       <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 mt-8">
