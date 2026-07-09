@@ -2,8 +2,8 @@ import React from 'react';
 
 const HomeTab = ({ onChangeView }) => {
   return (
-    <div className="flex flex-col items-center gap-8">
-      <div className="text-center mb-4 bg-white p-4 border-4 border-black text-black">
+    <div className="flex flex-col items-center gap-16">
+      <div className="text-center mb-4 bg-white p-4 border-4 border-black text-black w-full max-w-md">
         <h2 className="text-xl mb-2">NEW FLAVOR!</h2>
         <p className="text-xs">Butter Garlic Squid Chocolate</p>
       </div>
