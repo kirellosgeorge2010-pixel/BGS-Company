@@ -1,0 +1,93 @@
+import { useState, useEffect } from 'react';
+import WelcomeScreen from './components/WelcomeScreen';
+import HomeTab from './components/HomeTab';
+import RedeemTab from './components/RedeemTab';
+import ProfileTab from './components/ProfileTab';
+import ShopTab from './components/ShopTab';
+import ProductTab from './components/ProductTab';
+import { Gamepad2, Home, Gift, User, ShoppingBag, Info } from 'lucide-react';
+import './index.css';
+
+function App() {
+  const [currentView, setCurrentView] = useState('welcome');
+  const [balance, setBalance] = useState(0);
+  const [totalBags, setTotalBags] = useState(0);
+  const [claimedCodes, setClaimedCodes] = useState([]);
+  const [isNavigating, setIsNavigating] = useState(false);
+  const [animateBalance, setAnimateBalance] = useState(false);
+
+  useEffect(() => {
+    if (animateBalance) {
+      const timer = setTimeout(() => setAnimateBalance(false), 400);
+      return () => clearTimeout(timer);
+    }
+  }, [animateBalance]);
+
+  const changeView = (view) => {
+    setIsNavigating(true);
+    setTimeout(() => {
+      setCurrentView(view);
+      setIsNavigating(false);
+    }, 300); // Wait for fade out
+  };
+
+  const addCoins = (amount) => {
+    setBalance(prev => prev + amount);
+    setAnimateBalance(true);
+  };
+
+  if (currentView === 'welcome') {
+    return (
+      <>
+        <div className="pixel-cloud cloud-1"></div>
+        <div className="pixel-cloud cloud-2"></div>
+        <div className="pixel-cloud cloud-3"></div>
+        <div className="pixel-cloud cloud-4"></div>
+        <WelcomeScreen onStart={() => changeView('home')} />
+      </>
+    );
+  }
+
+  return (
+    <div className={`fade-in ${isNavigating ? 'opacity-0' : 'opacity-100'}`} style={{ transition: 'opacity 0.3s', minHeight: '100vh', paddingBottom: '100px' }}>
+      <div className="pixel-cloud cloud-1"></div>
+      <div className="pixel-cloud cloud-2"></div>
+      <div className="pixel-cloud cloud-3"></div>
+      <div className="pixel-cloud cloud-4"></div>
+      
+      <nav className="tab-nav">
+        <button className={`tab-btn flex items-center gap-2 ${currentView === 'home' ? 'active' : ''}`} onClick={() => changeView('home')}>
+          <Home size={16} /> <span className="hidden sm:inline">HOME</span>
+        </button>
+        <button className={`tab-btn flex items-center gap-2 ${currentView === 'redeem' ? 'active' : ''}`} onClick={() => changeView('redeem')}>
+          <Gift size={16} /> <span className="hidden sm:inline">REDEEM</span>
+        </button>
+        <button className={`tab-btn flex items-center gap-2 ${currentView === 'profile' ? 'active' : ''}`} onClick={() => changeView('profile')}>
+          <User size={16} /> <span className="hidden sm:inline">PROFILE</span>
+        </button>
+        <button className={`tab-btn flex items-center gap-2 ${currentView === 'shop' ? 'active' : ''}`} onClick={() => changeView('shop')}>
+          <ShoppingBag size={16} /> <span className="hidden sm:inline">SHOP</span>
+        </button>
+        <button className={`tab-btn flex items-center gap-2 ${currentView === 'details' ? 'active' : ''}`} onClick={() => changeView('details')}>
+          <Info size={16} /> <span className="hidden sm:inline">DETAILS</span>
+        </button>
+        <div className="ml-auto flex items-center gap-2 pixel-box" style={{ padding: '0.25rem 0.5rem', borderWidth: '2px' }}>
+          <span className="text-xs">COINS:</span>
+          <span className={`text-gold font-bold ${animateBalance ? 'animate-bounce' : ''}`} style={{ display: 'inline-block' }}>
+            {balance}
+          </span>
+        </div>
+      </nav>
+
+      <main className="p-4 sm:p-8 max-w-2xl mx-auto zoom-in-fade">
+        {currentView === 'home' && <HomeTab onChangeView={changeView} />}
+        {currentView === 'redeem' && <RedeemTab addCoins={addCoins} claimedCodes={claimedCodes} setClaimedCodes={setClaimedCodes} setTotalBags={setTotalBags} />}
+        {currentView === 'profile' && <ProfileTab balance={balance} totalBags={totalBags} />}
+        {currentView === 'shop' && <ShopTab balance={balance} setBalance={setBalance} setAnimateBalance={setAnimateBalance} />}
+        {currentView === 'details' && <ProductTab />}
+      </main>
+    </div>
+  );
+}
+
+export default App;
