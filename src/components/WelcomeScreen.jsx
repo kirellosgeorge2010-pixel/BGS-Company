@@ -3,10 +3,10 @@ import React from 'react';
 const WelcomeScreen = ({ onStart }) => {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen text-center p-4 gap-8">
-      {/* BGS COMPANY LOGO */}
+      {/* BGS COMPANY Logo */}
       <div className="flex flex-col items-center gap-2 mb-4 fade-in">
-        <div className="text-3xl sm:text-5xl font-bold bg-white text-black p-4 border-4 border-black inline-block transform -rotate-2">
-          BGS
+        <div className="bg-white px-4 py-2 border-4 border-black inline-block transform -rotate-2">
+          <span className="text-3xl sm:text-5xl text-black font-bold tracking-widest" style={{ fontFamily: "'DotGothic16', sans-serif" }}>ビージーエス</span>
         </div>
         <div className="text-lg sm:text-xl font-bold bg-mario-red text-white px-4 py-1 border-4 border-black inline-block transform rotate-2">
           COMPANY
