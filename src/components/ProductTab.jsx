@@ -1,25 +1,25 @@
 import React from 'react';
 
 const ingredients = [
-  { id: 1, name: 'Hokkaido Butter', icon: '🧈', delay: '0s', pos: 'top-10 left-10' },
-  { id: 2, name: 'Roasted Garlic', icon: '🧄', delay: '0.5s', pos: 'top-10 right-10' },
-  { id: 3, name: 'Squid Seasoning', icon: '🦑', delay: '1s', pos: 'bottom-10 left-10' },
-  { id: 4, name: 'Sea Salt', icon: '🧂', delay: '1.5s', pos: 'bottom-10 right-10' },
+  { id: 1, name: 'Fire Flower', icon: '🌼', delay: '0s', pos: 'top-10 left-10' },
+  { id: 2, name: 'Super Mushroom', icon: '🍄', delay: '0.5s', pos: 'top-10 right-10' },
+  { id: 3, name: 'Ice Flower', icon: '🧊', delay: '1s', pos: 'bottom-10 left-10' },
+  { id: 4, name: 'Star', icon: '⭐', delay: '1.5s', pos: 'bottom-10 right-10' },
 ];
 
 const ProductTab = () => {
   return (
     <div className="flex flex-col items-center">
-      <div className="text-center mb-12">
-        <h2 className="text-2xl text-gold mb-2">INGREDIENTS</h2>
-        <p className="text-sm opacity-80">Only the finest pixelated components.</p>
+      <div className="text-center mb-12 bg-white border-4 border-black p-4 text-black max-w-md w-full">
+        <h2 className="text-xl mb-2">POWER-UPS</h2>
+        <p className="text-xs">Find these items in blocks!</p>
       </div>
 
       <div className="relative w-full max-w-md h-80 flex items-center justify-center mb-8">
         {/* Central product focus */}
-        <div className="pixel-box bg-bg-dark z-10 text-center animate-pulse">
-          <div className="text-xl text-cream mb-2">KAMI CRUNCH</div>
-          <div className="text-xs text-gold">GOLDEN GARLIC BUTTER SQUID</div>
+        <div className="pixel-box-dialog z-10 text-center animate-pulse">
+          <div className="text-xl text-mario-red mb-2">KAMI CRUNCH</div>
+          <div className="text-xs">MUSHROOM KINGDOM FLAVOR</div>
         </div>
 
         {/* Floating ingredients */}
@@ -32,20 +32,16 @@ const ProductTab = () => {
             <div className="text-4xl mb-2 group-hover:scale-125 transition-transform">
               {ing.icon}
             </div>
-            <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-bg-charcoal border-2 border-cream p-1 text-xs pixel-font absolute -bottom-8 whitespace-nowrap z-20">
+            <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white border-4 border-black p-2 text-xs pixel-font absolute -bottom-10 whitespace-nowrap z-20 text-black">
               {ing.name}
             </div>
           </div>
         ))}
-        
-        {/* Connecting lines / decorative background */}
-        <div className="absolute inset-0 border-2 border-dashed border-gray-700 rounded-full opacity-30 animate-spin-slow" style={{ animationDuration: '20s' }}></div>
       </div>
       
-      <div className="pixel-box text-center text-sm leading-relaxed max-w-md">
+      <div className="pixel-box text-center text-xs leading-relaxed max-w-md">
         <p>
-          Forged in the retro fires of neo-Tokyo, each chip is precision-cut to deliver a 
-          perfect 8-bit crunch. Seasoned with authentic Hokkaido butter and deep-sea squid extract.
+          Jump over pipes and stomp on goombas! This snack gives you the energy needed to rescue the princess.
         </p>
       </div>
     </div>
