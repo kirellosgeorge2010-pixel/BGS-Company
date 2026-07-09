@@ -55,7 +55,22 @@ function App() {
       <div className="pixel-cloud cloud-3"></div>
       <div className="pixel-cloud cloud-4"></div>
       
-      <nav className="tab-nav">
+      {/* Top Bar matching Mario HUD */}
+      <div className="flex justify-between items-start p-6 text-white text-sm sm:text-base sticky top-0 z-20 pointer-events-none">
+        <div className="flex flex-col gap-1">
+          <span>KAMI CRUNCH</span>
+          <span>{totalBags.toString().padStart(6, '0')}</span>
+        </div>
+        <div className="flex flex-col gap-1 text-center">
+          <span className="text-gold text-lg">🪙x{balance.toString().padStart(2, '0')}</span>
+        </div>
+        <div className="flex flex-col gap-1 text-right">
+          <span>WORLD</span>
+          <span>1-1</span>
+        </div>
+      </div>
+
+      <nav className="tab-nav -mt-4">
         <button className={`tab-btn flex items-center gap-2 ${currentView === 'home' ? 'active' : ''}`} onClick={() => changeView('home')}>
           <Home size={16} /> <span className="hidden sm:inline">HOME</span>
         </button>
@@ -71,15 +86,9 @@ function App() {
         <button className={`tab-btn flex items-center gap-2 ${currentView === 'details' ? 'active' : ''}`} onClick={() => changeView('details')}>
           <Info size={16} /> <span className="hidden sm:inline">DETAILS</span>
         </button>
-        <div className="ml-auto flex items-center gap-2 pixel-box" style={{ padding: '0.25rem 0.5rem', borderWidth: '2px' }}>
-          <span className="text-xs">COINS:</span>
-          <span className={`text-gold font-bold ${animateBalance ? 'animate-bounce' : ''}`} style={{ display: 'inline-block' }}>
-            {balance}
-          </span>
-        </div>
       </nav>
 
-      <main className="p-4 sm:p-8 max-w-2xl mx-auto zoom-in-fade">
+      <main className="p-4 sm:p-8 max-w-2xl mx-auto zoom-in-fade relative z-10">
         {currentView === 'home' && <HomeTab onChangeView={changeView} />}
         {currentView === 'redeem' && <RedeemTab addCoins={addCoins} claimedCodes={claimedCodes} setClaimedCodes={setClaimedCodes} setTotalBags={setTotalBags} />}
         {currentView === 'profile' && <ProfileTab balance={balance} totalBags={totalBags} />}
