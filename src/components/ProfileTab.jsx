@@ -12,8 +12,8 @@ const ProfileTab = ({ balance, totalBags }) => {
   const levelInfo = getLevelInfo(totalBags);
 
   return (
-    <div className="flex flex-col gap-6 max-w-md mx-auto">
-      <div className="pixel-box-dialog flex items-center gap-6">
+    <div className="flex flex-col gap-12 max-w-md mx-auto w-full">
+      <div className="pixel-box-dialog flex items-center gap-8 p-6">
         <div className="w-20 h-20 bg-sky-200 border-4 border-black flex items-center justify-center text-4xl" style={{ backgroundColor: '#5C94FC' }}>
           👨🏻‍🔧
         </div>
