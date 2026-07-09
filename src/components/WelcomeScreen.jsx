@@ -27,7 +27,7 @@ const WelcomeScreen = ({ onStart }) => {
         <span className="mario-text-l">H</span>
       </div>
       
-      <div className="flex flex-col sm:flex-row gap-6 sm:gap-12 mt-12">
+      <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 mt-8">
         <button className="pixel-button gold hover:scale-110 transition-transform" onClick={onStart}>
           SIGN IN
         </button>
@@ -36,7 +36,7 @@ const WelcomeScreen = ({ onStart }) => {
         </button>
       </div>
       
-      <div className="mt-24 text-xs text-white opacity-90 pixel-font animate-pulse">
+      <div className="mt-12 text-xs text-white opacity-90 pixel-font animate-pulse">
         © 2026 BGS COMPANY
       </div>
     </div>
