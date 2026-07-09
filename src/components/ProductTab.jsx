@@ -9,13 +9,13 @@ const ingredients = [
 
 const ProductTab = () => {
   return (
-    <div className="flex flex-col items-center">
-      <div className="text-center mb-12 bg-white border-4 border-black p-4 text-black max-w-md w-full">
-        <h2 className="text-xl mb-2">INGREDIENTS</h2>
+    <div className="flex flex-col items-center gap-8 w-full">
+      <div className="text-center mb-16 bg-white border-4 border-black p-6 text-black max-w-md w-full">
+        <h2 className="text-xl mb-2 text-mario-red font-bold">INGREDIENTS</h2>
         <p className="text-xs">A bizarre yet powerful combination!</p>
       </div>
 
-      <div className="relative w-full max-w-md h-80 flex items-center justify-center mb-8">
+      <div className="relative w-full max-w-md h-80 flex items-center justify-center mb-16">
         {/* Central product focus */}
         <div className="pixel-box-dialog z-10 text-center animate-pulse">
           <div className="text-xl text-mario-red mb-2">KAMI CRUNCH</div>
